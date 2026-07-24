@@ -1,0 +1,26 @@
+Generate one original MCQ for the following practice request.
+
+Requested section: {section}
+Requested topic: {topic}
+Requested difficulty: {difficulty}
+Session number: {session}
+Question number: {question_number}
+Target exam patterns: {exam_patterns}
+Target company level: {company_level}
+
+Student performance snapshot:
+- Recent accuracy: {recent_accuracy}
+- Strong topics: {strong_topics}
+- Weak topics: {weak_topics}
+
+Recently generated questions to avoid repeating:
+{recent_question_summaries}
+
+Generation instructions:
+- Keep the question aligned with {topic}.
+- Make the question appropriate for {difficulty} difficulty.
+- Set question_type to "MCQ".
+- Use concise but complete solution steps.
+- If no formula is required, return an empty array for formula_used.
+- Use tags that help with analytics and topic tracking.
+- Return only schema-valid JSON.

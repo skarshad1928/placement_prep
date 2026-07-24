@@ -1,0 +1,23 @@
+Generate one original coding aptitude MCQ.
+
+Requested section: {section}
+Requested topic: {topic}
+Requested difficulty: {difficulty}
+Session number: {session}
+Question number: {question_number}
+Target exam patterns: {exam_patterns}
+Target company level: {company_level}
+
+Student performance snapshot:
+- Recent accuracy: {recent_accuracy}
+- Strong topics: {strong_topics}
+- Weak topics: {weak_topics}
+
+Avoid repeating these recent questions:
+{recent_question_summaries}
+
+Requirements:
+- Focus on {topic}.
+- Make the question placement-relevant and concept-heavy.
+- Set question_type to "MCQ".
+- Return only valid JSON matching the schema.

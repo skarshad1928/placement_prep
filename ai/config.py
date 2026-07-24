@@ -13,9 +13,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env", override=False)
 
 
-def _as_bool(value: str | None, default: bool = False) -> bool:
+def _as_bool(value: str | bool | None, default: bool = False) -> bool:
     if value is None:
         return default
+    if isinstance(value, bool):
+        return value
     return value.strip().lower() in {"1", "true", "yes", "on"}
 
 
@@ -26,7 +28,7 @@ def _first_existing_path(*paths: Path) -> Path:
     return paths[0]
 
 
-def _get_secret(name: str, default: str | None = None) -> str | None:
+def _get_secret(name: str, default: str | bool | None = None) -> str | bool | None:
     value = os.getenv(name)
     if value:
         return value

@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
+import streamlit as st
 from dotenv import load_dotenv
 
 
@@ -23,6 +24,16 @@ def _first_existing_path(*paths: Path) -> Path:
         if path.exists():
             return path
     return paths[0]
+
+
+def _get_secret(name: str, default: str | None = None) -> str | None:
+    value = os.getenv(name)
+    if value:
+        return value
+    try:
+        return st.secrets.get(name, default)
+    except (FileNotFoundError, KeyError, AttributeError, RuntimeError):
+        return default
 
 
 @dataclass(frozen=True, slots=True)
@@ -103,16 +114,16 @@ def get_settings() -> Settings:
         utils_dir=BASE_DIR / "utils",
         tests_dir=BASE_DIR / "tests",
         assets_dir=assets_dir,
-        app_name=os.getenv("APP_NAME", "Placement Prep AI"),
-        timezone_name=os.getenv("TIMEZONE", "Asia/Kolkata"),
-        debug=_as_bool(os.getenv("DEBUG"), default=False),
-        gemini_api_key=os.getenv("GEMINI_API_KEY"),
-        gemini_model=os.getenv("GEMINI_MODEL", "gemini-3.6-flash"),
-        mongodb_uri=os.getenv("MONGODB_URI"),
-        database_name=os.getenv("DATABASE_NAME", "placement_prep_ai"),
-        question_collection=os.getenv("QUESTION_COLLECTION", "questions"),
-        session_collection=os.getenv("SESSION_COLLECTION", "sessions"),
-        user_collection=os.getenv("USER_COLLECTION", "users"),
+        app_name=_get_secret("APP_NAME", "Placement Prep AI"),
+        timezone_name=_get_secret("TIMEZONE", "Asia/Kolkata"),
+        debug=_as_bool(_get_secret("DEBUG"), default=False),
+        gemini_api_key=_get_secret("GEMINI_API_KEY"),
+        gemini_model=_get_secret("GEMINI_MODEL", "gemini-3.6-flash"),
+        mongodb_uri=_get_secret("MONGODB_URI"),
+        database_name=_get_secret("DATABASE_NAME", "placement_prep_ai"),
+        question_collection=_get_secret("QUESTION_COLLECTION", "questions"),
+        session_collection=_get_secret("SESSION_COLLECTION", "sessions"),
+        user_collection=_get_secret("USER_COLLECTION", "users"),
         logo_path=assets_dir / "logo.png",
         banner_path=assets_dir / "banner.png",
         performance_log=data_dir / "performance_log.csv",
